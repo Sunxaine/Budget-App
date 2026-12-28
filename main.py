@@ -40,34 +40,21 @@ class Category:
         return formated_text
 
 def create_spend_chart(categories):
-    soma = 0
-    for itens in categories:
-        soma += itens.get_balance()
-    print(f'{soma:.2f}')
-
     pass
 
-def main():
-    food = Category('Food')
-    food.deposit(1000, 'initial deposit')
-    food.deposit(1000, 'initial deposit')
-    food.withdraw(10.15, 'groceries')
-    food.withdraw(15.89, 'restaurant and more food for dessert')
-    clothing = Category('Clothing')
-    food.transfer(50, clothing)
-    l = [food,clothing]
-    create_spend_chart(l)
+# def main():
+#     food = Category('Food')
+#     food.deposit(1000, 'initial deposit')
+#     food.deposit(1000, 'initial deposit')
+#     food.withdraw(10.15, 'groceries')
+#     food.withdraw(15.89, 'restaurant and more food for dessert')
+#     clothing = Category('Clothing')
+#     food.transfer(50, clothing)
+#     l = [food,clothing]
+#     create_spend_chart(l)
 
-if __name__ == "__main__":
-    main()
-
-#para achar quantos x% de Y um valor representa:
-# ex: quanto 23% representa de 2873:
-# 23% de 256  -> (val) 256 × 23 (%) ÷ 100 ('por cento') = 58,88 (representa 23% de 256)
-
-#para achar quanto X representa em porcentagem em relação a Y:
-#divida a parte pelo total e multiplique por 100.
-#ex: 45 representa quantos % de 180? -> (representa) 45 ÷ (val)180 × 100('por cento') = 25%
+# if __name__ == "__main__":
+#     main()
         
 
     
