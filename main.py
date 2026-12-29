@@ -40,21 +40,94 @@ class Category:
         return formated_text
 
 def create_spend_chart(categories):
-    pass
+    total_spend = 0
+    porcentage_spend = []
+    spend_list = []
 
-# def main():
-#     food = Category('Food')
-#     food.deposit(1000, 'initial deposit')
-#     food.deposit(1000, 'initial deposit')
-#     food.withdraw(10.15, 'groceries')
-#     food.withdraw(15.89, 'restaurant and more food for dessert')
-#     clothing = Category('Clothing')
-#     food.transfer(50, clothing)
-#     l = [food,clothing]
-#     create_spend_chart(l)
+    for itens in categories:
+        for amounts in itens.ledger:
+            if amounts['amount'] < 0:
+                val  = -amounts['amount']
+                total_spend += val 
+                spend_list.append(val)
+    
+    #calculando a porcentagem e arredondando para o multiplo de 10 mais baixo e transformando em int 
+    for index, jndex in enumerate(spend_list):
+        porcentage_not_rounded = ((spend_list[index] / total_spend) * 100)
+        sobra_da_divisão       =  porcentage_not_rounded % 10
+        porcentage_rounded     = porcentage_not_rounded - sobra_da_divisão
+        porcentage_spend.append(int(porcentage_rounded))
+        
 
-# if __name__ == "__main__":
-#     main()
+    for index, jndex in enumerate(porcentage_spend):
+        match jndex:
+            case n if n> 10:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 20:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 30:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 40:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 50:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 60:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 70:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 80:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 90:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+            case n if n> 100:
+                print(porcentage_spend[index])
+                print("o", end='')
+                continue
+
+            case _:
+                print("o")
+                
+    # print('Spend List:',spend_list)
+    # print('Porcentage Spend:',porcentage_spend)
+    # print('Total Spend:',total_spend)
+
+def main():
+    food = Category('Food')
+    clothing = Category('Clothing')
+    auto = Category('Auto')
+
+    food.deposit(1000, 'initial deposit')
+    clothing.deposit(500, 'initial deposit')
+    auto.deposit(500)
+
+    food.withdraw(60, 'groceries')
+    clothing.withdraw(30, 'new t-shirt')
+    auto.withdraw(100, 'fuel')
+
+    l =[food, clothing, auto]
+
+    create_spend_chart(l)
+
+if __name__ == "__main__":
+    main()
         
 
     
