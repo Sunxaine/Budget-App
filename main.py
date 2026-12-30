@@ -89,7 +89,7 @@ def create_spend_chart(categories):
             texto_formatado = texto_formatado + '\n'
     return texto_formatado
 
-
+# Exemplos de entrada para testes.
 # def main():
 #     dados = [
 #         ('Food',      1000, [(150, 'groceries'), (80, 'restaurant')]),
