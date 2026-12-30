@@ -40,9 +40,8 @@ class Category:
         return formated_text
 
 def create_spend_chart(categories):
-    total_spend = 0
-    porcentage_spend = []
     spend_list = []
+    total_spend = 0
 
     for itens in categories:
         for amounts in itens.ledger:
@@ -52,61 +51,46 @@ def create_spend_chart(categories):
                 spend_list.append(val)
     
     #calculando a porcentagem e arredondando para o multiplo de 10 mais baixo e transformando em int 
+    percentage_spend = []
     for index, jndex in enumerate(spend_list):
-        porcentage_not_rounded = ((spend_list[index] / total_spend) * 100)
-        sobra_da_divisão       =  porcentage_not_rounded % 10
-        porcentage_rounded     = porcentage_not_rounded - sobra_da_divisão
-        porcentage_spend.append(int(porcentage_rounded))
+        percentage_not_rounded = ((spend_list[index] / total_spend) * 100)
+        sobra_da_divisão       =  percentage_not_rounded % 10
+        percentage_rounded     = percentage_not_rounded - sobra_da_divisão
+        percentage_spend.append(int(percentage_rounded))
+
+    level = 100
+    texto_formatado = f"Percentage spent by category\n"
+    while level >=0:
+        texto_formatado = texto_formatado + f"{level:>3}|"
         
+        for porcentagem in percentage_spend:
+            if porcentagem >= level:
+                texto_formatado = texto_formatado + ' o '
+            else:
+                texto_formatado = texto_formatado + '   '
+        
+        texto_formatado = texto_formatado + '\n'
+        level = level - 10
+    texto_formatado = texto_formatado + '    -' + '---' * len(percentage_spend)+ '\n'
 
-    for index, jndex in enumerate(porcentage_spend):
-        match jndex:
-            case n if n> 10:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 20:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 30:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 40:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 50:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 60:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 70:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 80:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 90:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
-            case n if n> 100:
-                print(porcentage_spend[index])
-                print("o", end='')
-                continue
+    longest = 0
+    for iten in categories:
+        if len(iten.name)> longest:
+            longest = len(iten.name)
 
-            case _:
-                print("o")
-                
+    for i in range(longest):
+        texto_formatado = texto_formatado + '     '
+        for iten in categories:
+            if i < len(iten.name):
+                texto_formatado = texto_formatado + iten.name[i] + '  '
+            else: 
+                texto_formatado = texto_formatado + '   '
+        if i < longest - 1:
+            texto_formatado = texto_formatado + '\n'
+    return texto_formatado
+
     # print('Spend List:',spend_list)
-    # print('Porcentage Spend:',porcentage_spend)
+    # print('Porcentage Spend:',percentage_spend)
     # print('Total Spend:',total_spend)
 
 def main():
@@ -124,7 +108,7 @@ def main():
 
     l =[food, clothing, auto]
 
-    create_spend_chart(l)
+    print(create_spend_chart(l))
 
 if __name__ == "__main__":
     main()
