@@ -2,7 +2,7 @@
 class Category:
     def __init__(self, name):
         self.name   = name
-        self.ledger = []   #list of transactions
+        self.ledger = []   
 
     def deposit(self, amount, description=''):
         self.ledger.append({'amount': amount, 'description': description})
@@ -33,10 +33,10 @@ class Category:
         formated_text = title
 
         for iten in self.ledger:
-            formated_text += f'{iten['description']:<23.23}{iten['amount']:>7.2f}\n'
+            formated_text += f'{iten["description"]:<23.23}{iten["amount"]:>7.2f}\n'
 
         saldo = self.get_balance()
-        formated_text += f'Total: {saldo:.2f}\n'
+        formated_text += f'Total: {saldo:.2f}'
         return formated_text
 
 def create_spend_chart(categories):
@@ -44,13 +44,13 @@ def create_spend_chart(categories):
     total_spend = 0
 
     for itens in categories:
+        gasto = 0
         for amounts in itens.ledger:
             if amounts['amount'] < 0:
-                val  = -amounts['amount']
-                total_spend += val 
-                spend_list.append(val)
+                gasto = gasto - amounts['amount']
+        spend_list.append(gasto)
+        total_spend += gasto
     
-    #calculando a porcentagem e arredondando para o multiplo de 10 mais baixo e transformando em int 
     percentage_spend = []
     for index, jndex in enumerate(spend_list):
         percentage_not_rounded = ((spend_list[index] / total_spend) * 100)
@@ -69,7 +69,7 @@ def create_spend_chart(categories):
             else:
                 texto_formatado = texto_formatado + '   '
         
-        texto_formatado = texto_formatado + '\n'
+        texto_formatado = texto_formatado + ' \n'
         level = level - 10
     texto_formatado = texto_formatado + '    -' + '---' * len(percentage_spend)+ '\n'
 
@@ -89,29 +89,39 @@ def create_spend_chart(categories):
             texto_formatado = texto_formatado + '\n'
     return texto_formatado
 
-    # print('Spend List:',spend_list)
-    # print('Porcentage Spend:',percentage_spend)
-    # print('Total Spend:',total_spend)
 
-def main():
-    food = Category('Food')
-    clothing = Category('Clothing')
-    auto = Category('Auto')
+# def main():
+#     dados = [
+#         ('Food',      1000, [(150, 'groceries'), (80, 'restaurant')]),
+#         ('Clothing',   500, [(90, 'jeans'), (40, 't-shirt')]),
+#         ('Auto',       800, [(200, 'fuel'), (120, 'repair')]),
+#         ('Health',     600, [(75, 'pharmacy'), (110, 'doctor')]),
+#         ('Home',      2000, [(700, 'rent'), (130, 'electricity')]),
+#         ('Education',  900, [(250, 'course'), (60, 'books')]),
+#         ('Leisure',    400, [(50, 'cinema'), (85, 'concert')]),
+#         ('Travel',    1500, [(450, 'flight'), (300, 'hotel')]),
+#         ('Pets',       300, [(70, 'pet food'), (45, 'vet')]),
+#         ('Gifts',      200, [(35, 'birthday'), (500, 'jewelry')]),
+#     ]
 
-    food.deposit(1000, 'initial deposit')
-    clothing.deposit(500, 'initial deposit')
-    auto.deposit(500)
+#     categorias = []
+#     for nome, deposito, saques in dados:
+#         categoria = Category(nome)
+#         categoria.deposit(deposito, 'initial deposit')
+#         for valor, descricao in saques:
+#             if not categoria.withdraw(valor, descricao):
+#                 print(f'{nome}: saldo insuficiente para {descricao} ({valor})')
+#         categorias.append(categoria)
 
-    food.withdraw(60, 'groceries')
-    clothing.withdraw(30, 'new t-shirt')
-    auto.withdraw(100, 'fuel')
+#     categorias[0].transfer(100, categorias[1])
 
-    l =[food, clothing, auto]
+#     for categoria in categorias:
+#         print(categoria)
+#         print()
 
-    print(create_spend_chart(l))
+#     print(create_spend_chart(categorias))
 
-if __name__ == "__main__":
-    main()
-        
 
+# if __name__ == "__main__":
+#     main()
     
